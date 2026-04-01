@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des recettes{% endblock %}
+
+{% block body %}
+    <h1>Toutes les recettes</h1>
+
+    {% for recipe in recipes %}
+        <div>
+            <h2><a href="{{ path('recipe_show', {id: recipe.id}) }}">{{ recipe.title }}</a></h2>
+            <p> Durée : {{ recipe.duration }} minutes</p>
+            <p> Difficulté : {{ recipe.difficulty }}</p>
+            <p> Auteur : <a href="{{ path('recipe_author', {author: recipe.author}) }}">{{ recipe.author }}</a></p>
+        </div>
+        <hr>
+    {% endfor %}
+{% endblock %}

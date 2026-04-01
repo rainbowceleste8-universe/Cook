@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ recipe.title }}</h1>
+    <p> {{ recipe.description }}</p>
+    <p> Durée : {{ recipe.duration }} minutes</p>
+    <p> Difficulté : {{ recipe.difficulty }}</p>
+    <p> Auteur : <a href="{{ path('recipe_author', {author: recipe.author}) }}">{{ recipe.author }}</a></p>
+
+    <a href="{{ path('recipe_list') }}">Retour à la liste</a>
+{% endblock %}
